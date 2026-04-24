@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Reservation Confirmed - The gamer</title>
+</head>
+<body>
+  <header style="position: relative;">
+    <div class="w3-top" class="header" id="home">
+      <div class="w3-bar  w3-card w3-left-align w3-large heeder-large-screen" style="background-color: #000015;" >
+        <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-padding-large w3-hover-black w3-large " href="javascript:void(0);" onclick="myFunction()" title="Toggle Navigation Menu"><i class="fa fa-bars"></i></a>
+        <a href="index.html#home" class="w3-bar-item w3-button w3-padding-large  w3-hover-black">Mini-Boss</a>
+        <div >
+          <a href="index.html#about" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-black" >About</a>
+          <a href="index.html#games" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-black"> Games</a>
+          <a href="index.html#shop" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-black">Shop</a>
+          <a href="index.html#events" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-black">Events</a>
+          <a href="index.html#contact" class="w3-bar-item w3-button w3-hide-small w3-padding-large w3-hover-black">Contact</a>
+        </div>
+      </div>
+      <div id="navDemo" class="w3-bar-block  w3-hide w3-hide-large w3-hide-medium w3-large">
+        <a href="index.html#about" class="w3-bar-item w3-button w3-padding-large"onclick="myFunction()">About</a>
+        <a href="index.html#games" class="w3-bar-item w3-button w3-padding-large"onclick="myFunction()">Games</a>
+        <a href="index.html#shop" class="w3-bar-item w3-button w3-padding-large" onclick="myFunction()">Shop</a>
+        <a href="index.html#events" class="w3-bar-item w3-button w3-padding-large" onclick="myFunction()">Events</a>
+        <a href="index.html#contact" class="w3-bar-item w3-button w3-padding-large" onclick="myFunction()">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom:40px;">
+    <div class="confirmation-container">
+      <div class="confirmation-box">
+        <div class="confirmation-icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        
+        <h1 class="confirmation-title">Your Place Has Been Reserved!</h1>
+        
+        <div class="confirmation-content">
+          <p class="confirmation-message">Thank you for registering for our event!</p>
+          
+          <div class="confirmation-details">
+            <div class="detail-item">
+              <span class="detail-label">Name:</span>
+              <span class="detail-value" id="confirmName">John Doe</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Email:</span>
+              <span class="detail-value" id="confirmEmail">john@example.com</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Event:</span>
+              <span class="detail-value">Spiderman Challenge</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Date:</span>
+              <span class="detail-value">Sunday, February 6</span>
+            </div>
+          </div>
+          
+          <p class="confirmation-info">
+            <i class="fa fa-envelope"></i>
+            We have sent a confirmation email to your address. Check your inbox for more details!
+          </p>
+        </div>
+        
+        <div class="confirmation-actions">
+          <a href="index.html#events" class="confirmation-btn primary-btn">Back to Events</a>
+          <a href="index.html#home" class="confirmation-btn secondary-btn">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align: center; padding: 20px; color: white; border-top: 1px solid rgba(255, 165, 0, 0.2);">
+    <p>&copy; 2026 Mini-Boss Gaming. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function myFunction() {
+      var x = document.getElementById("navDemo");
+      if (x.className.indexOf("w3-show") == -1) {
+        x.className += " w3-show";
+      } else { 
+        x.className = x.className.replace(" w3-show", "");
+      }
+    }
+
+    // Get data from URL parameters and display
+    document.addEventListener('DOMContentLoaded', function() {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get('name');
+      const email = params.get('email');
+      
+      if (name) {
+        document.getElementById('confirmName').textContent = name;
+      }
+      if (email) {
+        document.getElementById('confirmEmail').textContent = email;
+      }
+    });
+  </script>
+</body>
+</html>
